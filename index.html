@@ -161,6 +161,15 @@ body:not(.inArc) :is(#cue,#sceneAction,#artifactName){display:none!important}
 @media(pointer:coarse){#atlasTip{display:none}}
 
 
+#mast #music{display:inline-flex;align-items:center;justify-content:center;gap:5px;color:#ffe2b5;background:none}
+#mast #music:hover{background:#e6c28b1c}
+#mast #music svg{width:18px;height:18px;flex:none}
+#music:not([data-state="on"]) .waves,#music:not([data-state="off"]) .slash,#music:not([data-state="wait"]) .play{display:none}
+#mast #music[data-state="off"]{color:#e2d7c8}
+@media(max-width:650px){#mast #music span{display:none}#mast #music{width:36px;height:36px;padding:0}}
+@media(max-width:355px){#mast>svg{display:none}#mast #music{width:32px}#mast strong{white-space:nowrap;font-size:15px}}
+@media(max-width:310px){#mast strong{display:none}}
+
 #cover{background:linear-gradient(#140e0ad9,#20160ec9,#100c09f0),url("assets/entrance-a0642c00f92d.jpg") center/cover,#140e0a;text-shadow:0 1px 9px #100905}
 #cover i{width:min(250px,67vw);height:2px;border-radius:2px;margin:19px auto}
 #cover i:before{width:100%;transform-origin:left;animation:none;transform:scaleX(var(--done,0));transition:transform .22s linear}
@@ -171,7 +180,7 @@ body:not(.inArc) :is(#cue,#sceneAction,#artifactName){display:none!important}
 </style></head>
 <body>
 <canvas id="world" aria-label="吉金片羽全馆三维空间"></canvas><div id="shade"></div>
-<header id="mast"><svg viewBox="0 0 44 46" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 43Q29 21 39 4Q12 6 10 33Q35 32 39 4M10 33L31 13M16 27l1-10M22 21l1-9M19 24l10-1M26 18l7-1"/></svg><strong>吉金片羽</strong><span id="where"></span><div class="tools"><button id="mapOpen" title="全馆轴测 M" aria-keyshortcuts="M"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M10 2 19 7 10 12 1 7Z M1 10.5 10 15.5 19 10.5 M1 14 10 19 19 14"/></svg>全馆轴测</button><button id="info">操作说明</button><button id="full">全屏</button></div></header>
+<header id="mast"><svg viewBox="0 0 44 46" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 43Q29 21 39 4Q12 6 10 33Q35 32 39 4M10 33L31 13M16 27l1-10M22 21l1-9M19 24l10-1M26 18l7-1"/></svg><strong>吉金片羽</strong><span id="where"></span><div class="tools"><button type="button" id="music" aria-label="背景音乐" aria-pressed="false" data-state="wait"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h3l5-4v14l-5-4H4Z"/><path class="waves" d="M15.5 9a4.5 4.5 0 0 1 0 6M18.5 5.8a9 9 0 0 1 0 12.4"/><path class="slash" d="m16 10 5 5m0-5-5 5"/><path class="play" d="m16 9 5 3-5 3Z" fill="currentColor"/></svg><span>播放音乐</span></button><button id="mapOpen" title="全馆轴测 M" aria-keyshortcuts="M"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M10 2 19 7 10 12 1 7Z M1 10.5 10 15.5 19 10.5 M1 14 10 19 19 14"/></svg>全馆轴测</button><button id="info">操作说明</button><button id="full">全屏</button></div></header>
 <div id="guide">拖动环视　·　WASD 行走　·　滚轮缩放　·　空格漫游　·　H 隐藏</div>
 <div id="dock"><nav id="halls" aria-label="选择展厅"></nav><div id="actions">
 <select aria-label="本厅机位" id="poses"></select>
@@ -184,7 +193,7 @@ body:not(.inArc) :is(#cue,#sceneAction,#artifactName){display:none!important}
 <p>按空格开始或暂停全馆漫游。手动行走后可从就近路线继续。按数字键切换本厅机位，R 复位，H 隐藏菜单，F 全屏。轻点画面可唤回菜单。</p>
 <p>在第一展厅按 G 切换站姿和坐姿。第二展厅的 09–24 号机位可逐件近看，25–30 号机位可对照展板与实物，按 V 精读相应展板。点击中央飞鸟，待文物成形后再点击观赏。按 Esc 返回。</p>
 <p>在第一、第二、第三展厅按 V 细读展板。第三展厅可用 G 对比分柜与通高柜，用 B 显隐柜内展板。</p>
-<label>画面亮度<input type="range" min="65" max="150" value="100" id="light"><output id="pct">100%</output></label><p><a href="./credits.txt" target="_blank" rel="noopener" style="color:inherit">图片来源与署名</a></p></dialog>
+<p>背景音乐为徐鲤《梦境》，全馆循环播放。若未自动播放，轻点画面即可。右上角的扬声器按钮可关闭或继续音乐，浏览器会记住选择。此开关只控制背景音乐。</p><label>画面亮度<input type="range" min="65" max="150" value="100" id="light"><output id="pct">100%</output></label><p><a href="./credits.txt" target="_blank" rel="noopener" style="color:inherit">图片来源与署名</a></p></dialog>
 <div id="cover"><b>吉金片羽</b><span>正在准备展厅</span><i></i><small>首次加载建议使用 Wi-Fi</small></div>
 <dialog id="marshReader" aria-label="鸟鸣四野展板精读"><nav></nav><section></section></dialog>
 <dialog id="look" aria-labelledby="objecttitle"><button autofocus id="dismiss" aria-label="关闭展签">×</button>
@@ -323,6 +332,59 @@ body:not(.inArc) :is(#cue,#sceneAction,#artifactName){display:none!important}
 
 <div id="cue" aria-hidden="true"></div>
 
+<audio id="bgm" loop preload="none" src="assets/mengjing-2ef335390625.mp3"></audio>
+<script>
+(() => {
+ const music=document.getElementById('bgm');
+ const button=document.getElementById('music');
+ const label=button.querySelector('span');
+ const key='jijin-pianyu.music';
+ let enabled=true, ready=false;
+ try{enabled=localStorage.getItem(key)!=='off'}catch{}
+ music.volume=.38;
+ function update(){
+   const on=enabled&&!music.paused&&!music.error;
+   const state=on?'on':enabled?'wait':'off';
+   button.dataset.state=state;
+   button.setAttribute('aria-pressed',String(on));
+   button.title=(on?'关闭':music.error?'重试播放':'播放')+'背景音乐 · 徐鲤《梦境》';
+   button.setAttribute('aria-label',button.title);
+   label.textContent=on?'音乐开':!enabled?'音乐关':music.error?'重试音乐':'播放音乐';
+ }
+ function play(){
+   if(!enabled||!ready||!music.paused)return;
+   if(music.error)music.load();
+   music.play().catch(update);
+   update();
+ }
+ for(const type of ['play','playing','pause','error'])music.addEventListener(type,update);
+ button.addEventListener('click',e=>{
+   enabled=button.dataset.state!=='on';
+   try{localStorage.setItem(key,enabled?'on':'off')}catch{}
+   if(enabled)play();else music.pause();
+   update();
+   if(e.detail)button.blur();
+ });
+ button.addEventListener('keydown',e=>{
+   if(e.key===' '||e.key==='Enter')e.stopPropagation();
+ });
+ // An autoplay rejection leaves the first real gesture available to start the same player.
+ function unlock(e){
+   if(!enabled||!music.paused||button.contains(e.target)||e.ctrlKey||e.metaKey||e.altKey)return;
+   play();
+ }
+ for(const type of ['pointerdown','touchend','keydown','click'])window.addEventListener(type,unlock,{capture:true,passive:true});
+ const observer=new MutationObserver(()=>{
+   if(!document.body.classList.contains('ok'))return;
+   observer.disconnect();
+   ready=true;
+   play();
+ });
+ observer.observe(document.body,{attributes:true,attributeFilter:['class']});
+ update();
+})();
+
+</script>
 
 <script>
 window.addEventListener('error',e=>{if(!document.body.classList.contains('ok')){document.body.classList.add('fault');document.getElementById('cover').textContent='载入失败，请使用开启硬件加速的浏览器。'+e.message}});
