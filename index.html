@@ -1,7 +1,38 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>吉金片羽 · 全馆漫游</title>
+<title>吉金片羽 · 全馆漫游</title><meta name="museum-revision" content="cc52b7f75878"><script>(() => {
+ if(!/^https?:$/.test(location.protocol))return;
+ const revision=document.querySelector('meta[name="museum-revision"]').content;
+ const url=new URL(location.href);
+ const recovering=url.searchParams.has('__jjupdate');
+ if(recovering){
+   url.searchParams.delete('__jjupdate');
+   history.replaceState(history.state,'',url);
+ }
+ function refresh(){
+   const next=new URL(location.href);
+   next.searchParams.set('__jjupdate',Date.now().toString());
+   location.replace(next.href);
+ }
+ async function check(){
+   try{
+     const r=await fetch('./version.json?check='+Date.now(),{cache:'no-store'});
+     if(!r.ok)return;
+     const info=await r.json();
+     if(/^[0-9a-f]{12}$/.test(info.revision)&&info.revision!==revision){
+       if(!document.body?.classList.contains('ok'))refresh();
+       else document.getElementById('refreshSite').textContent='有新版本，点击更新';
+     }
+   }catch{} // A slow or offline version probe must not block a cached tour.
+ }
+ if(!recovering)check();
+ window.addEventListener('pageshow',e=>{if(e.persisted)check()});
+ document.addEventListener('DOMContentLoaded',()=>{
+   document.getElementById('refreshSite').onclick=refresh;
+ });
+})();
+</script>
 <meta name="description" content="进入吉金片羽三维展览，在五个相连的空间中漫游，近看青铜器、细读展板，探索鸟与器物的故事。">
 <meta property="og:title" content="吉金片羽 · 全馆漫游">
 <meta property="og:description" content="从黑石庭到展品长廊，走进五个相连的三维展览空间。">
@@ -193,7 +224,7 @@ body:not(.inArc) :is(#cue,#sceneAction,#artifactName){display:none!important}
 <p>按空格开始或暂停全馆漫游。手动行走后可从就近路线继续。按数字键切换本厅机位，R 复位，H 隐藏菜单，F 全屏。轻点画面可唤回菜单。</p>
 <p>在第一展厅按 G 切换站姿和坐姿。第二展厅的 09–24 号机位可逐件近看，25–30 号机位可对照展板与实物，按 V 精读相应展板。点击中央飞鸟，待文物成形后再点击观赏。按 Esc 返回。</p>
 <p>在第一、第二、第三展厅按 V 细读展板。第三展厅可用 G 对比分柜与通高柜，用 B 显隐柜内展板。</p>
-<p>背景音乐为徐鲤《梦境》，全馆循环播放。若未自动播放，轻点画面即可。右上角的扬声器按钮可关闭或继续音乐，浏览器会记住选择。此开关只控制背景音乐。</p><label>画面亮度<input type="range" min="65" max="150" value="100" id="light"><output id="pct">100%</output></label><p><a href="./credits.txt" target="_blank" rel="noopener" style="color:inherit">图片来源与署名</a></p></dialog>
+<p>徐鲤《梦境》每次进入默认开启，全馆循环播放。若未自动播放，轻点画面即可。右上角扬声器可关闭或继续本次游览的配乐。芦苇荡视频原声仅在第一展厅播放。</p><label>画面亮度<input type="range" min="65" max="150" value="100" id="light"><output id="pct">100%</output></label><p><a href="./credits.txt" target="_blank" rel="noopener" style="color:inherit">图片来源与署名</a></p><p style="font-size:12px;color:#decaad"><button id="refreshSite" style="padding:0 4px;text-decoration:underline">刷新版本</button>网页版本 cc52b7f75878</p></dialog>
 <div id="cover"><b>吉金片羽</b><span>正在准备展厅</span><i></i><small>首次加载建议使用 Wi-Fi</small></div>
 <dialog id="marshReader" aria-label="鸟鸣四野展板精读"><nav></nav><section></section></dialog>
 <dialog id="look" aria-labelledby="objecttitle"><button autofocus id="dismiss" aria-label="关闭展签">×</button>
@@ -338,9 +369,7 @@ body:not(.inArc) :is(#cue,#sceneAction,#artifactName){display:none!important}
  const music=document.getElementById('bgm');
  const button=document.getElementById('music');
  const label=button.querySelector('span');
- const key='jijin-pianyu.music';
  let enabled=true, ready=false;
- try{enabled=localStorage.getItem(key)!=='off'}catch{}
  music.volume=.38;
  function update(){
    const on=enabled&&!music.paused&&!music.error;
@@ -360,7 +389,6 @@ body:not(.inArc) :is(#cue,#sceneAction,#artifactName){display:none!important}
  for(const type of ['play','playing','pause','error'])music.addEventListener(type,update);
  button.addEventListener('click',e=>{
    enabled=button.dataset.state!=='on';
-   try{localStorage.setItem(key,enabled?'on':'off')}catch{}
    if(enabled)play();else music.pause();
    update();
    if(e.detail)button.blur();
@@ -479,5 +507,5 @@ window.addEventListener('error',e=>{if(!document.body.classList.contains('ok')){
 })();
 
 </script>
-<script src="assets/museum-e8a224a2775b.js" onerror="window.jjFail()"></script>
+<script src="assets/museum-dca6cb4f3d12.js" onerror="window.jjFail()"></script>
 </body></html>
