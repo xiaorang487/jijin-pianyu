@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>吉金片羽 · 全馆漫游</title>
+<meta name="description" content="进入吉金片羽三维展览，在五个相连的空间中漫游，近看青铜器、细读展板，探索鸟与器物的故事。">
+<meta property="og:title" content="吉金片羽 · 全馆漫游">
+<meta property="og:description" content="从黑石庭到展品长廊，走进五个相连的三维展览空间。">
+<meta property="og:image" content="https://xiaorang487.github.io/jijin-pianyu/assets/entrance-a0642c00f92d.jpg">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100e0c;color:#f5e5ca;overflow:hidden;font:14px/1.55 "Microsoft YaHei",sans-serif}
+button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:#d9af72}
+button,select{border:0;background:none;white-space:nowrap}
+button{padding:7px 11px;border-radius:4px}
+button:hover,select:hover{color:#fff8e9;background-color:#e6c28b1c}
+[hidden]{display:none!important}
+button:focus-visible,select:focus-visible{outline:1px solid #ffe0a1}
+button[aria-pressed=true],#reader button[aria-pressed=true]{color:#281a12;background:linear-gradient(120deg,#edd1a1,#c99f6f)}
+#reader nav button{color:#f7e3c1}#reader nav button:last-child{margin-left:auto}
+#marshReader{max-width:96vw;width:1140px;max-height:92dvh;border:1px solid #bc956a;background:#241911;color:#ffebca;padding:0}
+#marshReader::backdrop{background:#100900bd}
+#marshReader nav{position:sticky;top:0;display:flex;flex-wrap:wrap;gap:6px;background:#42291e;padding:10px 2%}
+#marshReader nav button:last-child{margin-left:auto}
+#marshReader section{display:flex;flex-wrap:wrap;justify-content:center;padding:0 3% 3%;gap:18px}
+#marshReader figure{width:100%;margin:0;display:grid;align-content:start;justify-items:center;gap:6px}
+#marshReader .sheet{width:min(31%,330px);min-width:min(240px,100%)}
+#marshReader img{display:block;max-width:100%;max-height:74dvh;cursor:zoom-in}
+#marshReader .large{width:100%;overflow:auto}
+#marshReader .large img{max-height:none;width:100%;max-width:none;min-width:750px;cursor:zoom-out}
+#world{display:block;width:100vw;height:100dvh;touch-action:none;cursor:grab}
+#world:active{cursor:grabbing}
+#shade{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse farthest-side at center,transparent 66%,#190e0419 100%)}
+#mast,#dock,#guide,#shade{transition:opacity .32s}
+#mast{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:13px;padding:21px 3vw 44px;pointer-events:none;background:linear-gradient(#0e090682,transparent);text-shadow:0 1px 6px #000}
+#mast strong{font:25px/1.4 SimSun,serif;letter-spacing:.19em}
+#mast svg{width:33px;color:#edd1a1;filter:drop-shadow(0 2px 3px #140e07)}
+#where{font-size:13px;letter-spacing:.11em;color:#f2d7b1;padding-left:16px;border-left:1px solid #e6cd9c67}
+#mast .tools{pointer-events:auto;margin-left:auto}
+.tools button{font-size:13px;text-shadow:0 1px 5px #000}
+#dock{position:fixed;bottom:max(21px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:5px;align-items:center;justify-content:center;background:#160f0be8;border:1px solid #c29a654a;border-radius:9px;padding:7px;box-shadow:0 7px 30px #0f080642;max-width:97vw;width:max-content;flex-wrap:wrap;font-size:13px}
+#dock nav{display:flex;justify-content:center;gap:3px;align-items:center}
+#dock nav button{position:relative}
+#dock nav button small{font:12px Georgia;margin-right:6px;opacity:.79}
+#dock select{min-width:112px;max-width:182px;padding:7px;border-radius:4px;outline-offset:2px;color:#ecd5b0}
+#dock option{background:#251b14;color:#f2debc}
+#actions{display:flex;align-items:center;border-left:1px solid #eed8ad42;padding-left:6px;gap:2px}
+#guide{position:fixed;bottom:86px;text-align:center;left:0;right:0;font-size:12px;letter-spacing:.09em;text-shadow:0 1px 3px #060302,0 0 6px #140f09,0 0 9px #0e0502;pointer-events:none}
+#journey{background:#5f432c66;color:#ffdea2;border:1px solid #b6925e63}
+#journey:hover{background:#724d31}
+.rest :is(#dock,#mast,#guide),.mute :is(#dock,#mast,#guide,#shade){opacity:0;pointer-events:none}
+.mute #mast .tools,.rest #mast .tools{pointer-events:none}
+.viewing :is(#dock,#mast){display:none}
+#help,#cover{color:#efd6ae;background:#1c1510}
+#help{border:1px solid #a48456;border-radius:7px;width:min(460px,94vw);padding:20px 27px}
+#help::backdrop{background:#0b0704a8}#help h2{margin:6px 0 15px;font:24px SimSun,serif;letter-spacing:.12em}
+#help button{float:right}#help p{margin:10px 0;font-size:14px;color:#f6e9d4}
+#help label{display:flex;gap:14px;align-items:center;border-top:1px solid #97724066;padding-top:15px;margin-top:15px}
+#cover{position:fixed;inset:0;z-index:40;display:grid;align-content:center;justify-items:center;transition:opacity .42s;pointer-events:none;background:radial-gradient(ellipse,#37261b,#140f0b)}
+#cover b{font:36px SimSun,serif;letter-spacing:.24em;margin:0 0 22px .24em}
+#cover span{font-size:13px;letter-spacing:.17em}
+.ok #cover{opacity:0}
+#cover i{height:1px;width:154px;background:#644729;margin:22px;overflow:hidden}
+#cover i:before{content:"";display:block;width:50%;height:100%;background:#ffdf9c;animation:flow 1.7s infinite ease-in-out}
+@keyframes flow{from{transform:translateX(-110%)}to{transform:translateX(210%)}}
+#pad{position:fixed;bottom:112px;left:22px;width:86px;height:86px;border:1px solid #fff6;border-radius:50%;background:#1e130d77;display:none;touch-action:none}
+#pad i{display:block;border-radius:50%;background:#ffe2afbe;width:32px;height:32px;margin:26px;box-shadow:0 2px 6px #140f0d55}
+@media(pointer:coarse){#pad{display:block}.mute #pad,.viewing #pad{display:none}}
+#look{background:#1d1512;color:#f6e6cf;border:1px solid #a37c52;box-shadow:0 20px 100px #000a;width:min(1120px,94vw);height:min(680px,90dvh);padding:0;overflow:auto;font-family:"Noto Serif SC",SimSun,serif}
+#look::backdrop{background:#080503c9;backdrop-filter:blur(6px)}
+#look[open]{display:grid;grid-template-columns:57% 43%}
+#study{position:relative;background:radial-gradient(ellipse at 46% 48%,#604b34 0,#34251c 52%,#201614 90%);overflow:hidden;min-height:290px}
+#study canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#study footer{position:absolute;bottom:6%;width:100%;text-align:center;font:13px system-ui;letter-spacing:2px;color:#e9c69e}
+#study button{border:1px solid #937552;border-radius:22px;padding:6px 16px;margin-left:12px}
+#look article{align-self:center;padding:54px 12% 42px}
+#look h1{font:normal clamp(32px,3.2vw,48px) "华文行楷",KaiTi,serif;color:#ffdaa2;letter-spacing:.04em;text-shadow:0 0 14px #fcad4d38;margin:10px 0 30px}
+#look p{margin:0 0 12px;font-size:clamp(16px,1.4vw,20px);line-height:1.9}
+#look .date{letter-spacing:.27em;color:#dfb582}
+#look .caption{border-top:1px solid #a37c5280;margin-top:26px;padding-top:24px;line-height:2;text-align:justify}
+#dismiss{position:absolute;top:12px;right:14px;z-index:2;border-radius:50%;background:#241815bc;color:#efcf9f;font:26px/1 system-ui;width:44px;height:44px}
+#look button:hover,#look button:focus-visible{background:#e3c698;color:#20150f}
+@media(max-width:760px){#look[open]{display:block}#study{height:42dvh;min-height:232px}#look article{padding:25px 8%}#look h1{margin:0 0 15px}#look p{margin-bottom:4px}#study footer{font-size:11px;letter-spacing:1px}}
+
+#sceneAction{position:fixed;left:50%;bottom:max(110px,calc(100dvh - 84dvh));transform:translateX(-50%);text-align:center;color:#fff0ca;white-space:nowrap;text-shadow:0 1px 5px #1e0f08,0 0 11px #160c06;pointer-events:none;transition:opacity .42s,bottom .45s;letter-spacing:.13em}
+#sceneAction::before,#sceneAction::after{display:inline-block;content:"";position:relative;width:45px;height:1px;vertical-align:middle;background:linear-gradient(90deg,transparent,#e4bb81);margin:0 14px}
+#sceneAction::after{transform:rotate(180deg)}
+#sceneAction span{font:16px/1.7 "STKaiti","KaiTi","SimSun",serif;vertical-align:middle}
+@media(min-width:891px) and (min-height:501px){body:not(.rest) #sceneAction[data-show="intro"]{bottom:calc(22dvh - 10px)}}
+#sceneAction button{pointer-events:auto;color:inherit;font-size:13px;padding:4px 11px;margin-left:12px;border-radius:22px;border:1px solid #d8b78080;background:#21150dd1;vertical-align:middle}
+#sceneAction button:hover{border-color:#eece96;background:#473020}
+#sceneAction[data-show="art"] span{font-size:21px}
+@media(min-width:891px) and (min-height:501px){body:not(.rest) #sceneAction[data-show="art"]{bottom:78px}body:has(#sceneAction[data-show="art"]) #guide{display:none}}
+#sceneAction[data-show="art"]::after,#sceneAction[data-show="art"]::before{display:none}
+.rest #sceneAction{bottom:max(36px,7dvh)}
+.mute #sceneAction,#sceneAction[data-show="off"]{opacity:0}
+.mute #sceneAction button{pointer-events:none}
+#cue{position:fixed;pointer-events:none;transform:translate(-50%,-100%);opacity:0;transition:opacity .22s;color:#ffebbf;text-shadow:0 1px 5px #1c1106,0 0 10px #130901;font:17px/1.75 "STKaiti","KaiTi","SimSun",serif;letter-spacing:.1em}
+#cue::after{content:"";display:block;width:1px;margin:0 auto;height:16px;background:linear-gradient(#ffdea1,transparent)}
+body:not(.mute) #cue.on{opacity:1}
+canvas.hot{cursor:pointer}
+@media(max-width:890px){#sceneAction{bottom:max(84px,13dvh)}#bar{gap:1px}#sceneAction span{font-size:15px}}
+@media(max-width:615px){#sceneAction{bottom:max(114px,15dvh)}#bar{display:grid;grid-template-columns:repeat(5,1fr);width:min(340px,95vw)}#bar button{padding:7px 2px}#full{grid-column:span 2}#sceneAction::before,#sceneAction::after{width:27px;margin:0 9px}}
+@media(max-height:500px){#guide{display:none}#sceneAction{bottom:68px}.rest #sceneAction{bottom:12px}#bar{bottom:9px}}
+
+#folio{width:min(1250px,96vw);height:92dvh;max-width:none;max-height:none;border:1px solid #b6905f;padding:0;color:#412415;background:#f4e6d0;margin:auto;font:16px/1.75 "Microsoft YaHei",sans-serif}
+#folio[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}#folio::backdrop{background:#170d08bd}
+#folio header,#folio footer{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:9px 2%;background:#352217;color:#f9dfb6;font-size:14px}
+#folio select,#folio button{border:1px solid #967249;background:#523525;color:#ffebcb;font:inherit;cursor:pointer;padding:5px 10px;border-radius:3px}
+#folio button:hover{background:#855332}#folio section{padding:0 2% 32px;overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+#folio h2{text-align:center;font:600 24px/1.3 "Noto Serif SC",SimSun,serif;letter-spacing:.12em;margin:21px auto 16px}
+#folio .flat{position:relative;overflow:hidden;margin:auto;background:#efd7b6;box-shadow:inset 0 0 32px #8964442b}
+#folio .flat img{max-width:none}#folio .sources,#folio .pair{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+#folio details{flex:1 1 155px;max-width:460px}#folio summary{cursor:pointer;list-style:none;text-align:center;font-size:15px}#folio summary img{width:100%;height:160px;object-fit:contain;margin:0 auto 8px;display:block}#folio details[open]{flex:2 1 315px}#folio details[open] img{height:300px}#folio p{font-size:15px;margin:9px auto}#folio article{padding:16px 20px;background:#ead5b4;margin-top:18px}#folio .pair article{flex:1 1 300px}#folio .pair img{width:47%;height:132px;object-fit:contain}#folio article button{margin-top:10px}#folio h3{margin:4px 0;font-size:17px}
+@media(max-width:600px){#folio strong{display:none}#folio footer,#folio header{font-size:12px}#folio .flat{min-width:640px}#folio section{touch-action:pan-x pan-y}#folio button{padding:5px}}
+
+#folio details,#folio article,#folio section,#folio .sources,#folio .pair{min-width:0}#folio{grid-template-columns:minmax(0,1fr)}#folio summary img{max-width:100%}#folio section{overflow-x:hidden}#folio h2{font-size:19px;margin:12px auto} @media(max-width:660px){#folio section{overflow-x:auto}}
+#folio .uses{margin:12px 0;text-align:center;padding:12px}#folio .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}#folio .duo canvas{width:100%;max-width:330px;height:auto;cursor:default;touch-action:auto;margin:auto}#folio a{color:#70391c}#folio .duo p{margin:0}#folio .uses span{font-size:13px}
+#world.hot{cursor:pointer}
+body #sceneAction[data-show]{bottom:115px}
+body.rest #sceneAction[data-show]{bottom:39px}
+body:has(#sceneAction[data-show=art]) #guide{display:none}
+body:not(.inArc) :is(#cue,#sceneAction,#artifactName){display:none!important}
+@media(max-width:945px){
+ #dock{padding:5px;gap:3px;font-size:12px}#dock button{padding:7px 8px}#dock select{min-width:90px;max-width:139px}
+ #dock nav button small{display:none}#guide{display:none}#actions{padding-left:4px}
+ #mast{padding:14px 3vw 32px;gap:9px}#mast strong{font-size:20px}#mast svg{width:27px}
+ #mast button{font-size:12px;padding:6px}#where{font-size:12px;padding-left:9px}
+}
+@media(max-width:750px){
+ #dock{width:min(440px,96vw);bottom:12px}#dock nav{flex-basis:100%;gap:1px}#actions{border-left:0;padding:0}
+ #dock nav button{padding:6px clamp(4px,1.75vw,12px)}#dock select{min-width:0;max-width:110px}
+ #dock #actions button{padding:6px 5px}#dock #journey{padding:6px}#where{letter-spacing:0}#mast strong{letter-spacing:.06em}
+ body #sceneAction[data-show]{bottom:116px}#mast svg{width:22px}
+}
+@media(max-height:490px){#dock{bottom:6px}#mast{padding-top:6px}#guide{display:none}body #sceneAction[data-show]{bottom:74px}body.rest #sceneAction[data-show]{bottom:9px}}
+
+#mast .tools{display:flex;align-items:center;gap:3px}
+#mast #mapOpen{display:flex;align-items:center;gap:6px;background:#322619cb;border:1px solid #d7b48080;color:#ffe2b5}
+#mast #mapOpen:hover{background:#674926}
+#mast #mapOpen svg{width:16px;height:16px}
+#atlas{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.atlas{background:radial-gradient(ellipse at 50% 43%,#524b41,#2b2926 59%,#1b1917)}
+.atlas #world{filter:drop-shadow(0 13px 14px #09060570)}
+.atlas :is(#dock,#guide,#pad,#cue,#sceneAction,#artifactName,#shade,#mapOpen){display:none!important}
+.atlas #mast #mapOpen{display:none}
+.atlas #mast{opacity:1;z-index:6}
+.atlas #mast .tools{pointer-events:auto}
+#atlasBar{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;background:#18130fec;border:1px solid #a8875e70;border-radius:9px;padding:6px;width:max-content;box-shadow:0 4px 18px #0003;pointer-events:auto;font-size:13px}
+#atlasBar button{min-height:35px}
+#atlasBar #mapZoomIn,#atlasBar #mapZoomOut{font-size:21px;line-height:1}
+#mapBack{color:#ffdfa8;border-left:1px solid #b98f604d;border-radius:0}
+#atlasTip{position:absolute;bottom:79px;width:100%;text-align:center;font-size:12px;color:#f0dfc3;text-shadow:0 2px 4px #120d07}
+#trail,#pins{width:100%;height:100%;position:absolute;inset:0}
+#pins button{position:absolute;transform:translate(-50%,-50%);padding:4px 9px;pointer-events:auto;color:#fff1d6;background:#1d130bd9;border:1px solid #e9c58b9c;box-shadow:0 3px 9px #0004;font-size:clamp(12px,1vw,16px)}
+#pins button b{color:#e5bc85;font:italic 1em Georgia;margin-right:6px}
+#pins button:hover{background:#905d28}
+.atlas.mute #mast,.atlas.mute #atlasTip,.atlas.mute #atlasBar{display:none}
+@media(max-width:600px){#mast #mapOpen svg,#atlasTip,#pins button b{display:none}#mast{gap:4px}#mast #where{display:none}#mast .tools{gap:0}#mast #mapOpen{padding:4px 6px}#mast button{padding:5px}#mast strong{font-size:17px}#atlasBar{bottom:12px;font-size:12px;gap:1px;padding:4px}#atlasBar button{padding:5px 6px}#pins button{font-size:11px;padding:3px 5px}}
+@media(max-height:530px){#atlasTip,#pins button b{display:none}#atlasBar{bottom:6px;padding:3px}#pins button{font-size:11px;padding:3px 5px}}
+@media(pointer:coarse){#atlasTip{display:none}}
+
+
+#cover{background:linear-gradient(#140e0ad9,#20160ec9,#100c09f0),url("assets/entrance-a0642c00f92d.jpg") center/cover,#140e0a;text-shadow:0 1px 9px #100905}
+#cover i{width:min(250px,67vw);height:2px;border-radius:2px;margin:19px auto}
+#cover i:before{width:100%;transform-origin:left;animation:none;transform:scaleX(var(--done,0));transition:transform .22s linear}
+#cover span{font-variant-numeric:tabular-nums;text-align:center;line-height:1.8}
+#cover small{font-size:12px;letter-spacing:.07em;color:#decaad}
+.fault #cover{text-align:center;pointer-events:auto;padding:0 7vw;line-height:1.9}
+.fault #cover button{border:1px solid #c8aa80;margin-top:20px}
+</style></head>
+<body>
+<canvas id="world" aria-label="吉金片羽全馆三维空间"></canvas><div id="shade"></div>
+<header id="mast"><svg viewBox="0 0 44 46" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 43Q29 21 39 4Q12 6 10 33Q35 32 39 4M10 33L31 13M16 27l1-10M22 21l1-9M19 24l10-1M26 18l7-1"/></svg><strong>吉金片羽</strong><span id="where"></span><div class="tools"><button id="mapOpen" title="全馆轴测 M" aria-keyshortcuts="M"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M10 2 19 7 10 12 1 7Z M1 10.5 10 15.5 19 10.5 M1 14 10 19 19 14"/></svg>全馆轴测</button><button id="info">操作说明</button><button id="full">全屏</button></div></header>
+<div id="guide">拖动环视　·　WASD 行走　·　滚轮缩放　·　空格漫游　·　H 隐藏</div>
+<div id="dock"><nav id="halls" aria-label="选择展厅"></nav><div id="actions">
+<select aria-label="本厅机位" id="poses"></select>
+<button id="height" hidden></button><button id="read" hidden>展板精读</button>
+</div><button id="journey">▷　全馆漫游</button></div>
+<section id="atlas" hidden aria-label="全馆轴测视角"><svg id="trail" aria-hidden="true"></svg><div id="pins"></div><div id="atlasBar"><button id="mapZoomOut" aria-label="缩小">−</button><button id="mapFit" title="复位 R">全馆复位</button><button id="mapZoomIn" aria-label="放大">＋</button><button id="mapPins" aria-pressed="true">厅名</button><button id="mapTrail" aria-pressed="false">动线</button><button id="mapBack">返回原位</button></div><div id="atlasTip">拖动旋转　·　滚轮缩放　·　右键拖动平移　·　点击厅名进入　·　M 返回</div></section>
+<div id="pad" aria-label="拖动行走"><i></i></div>
+<dialog id="help"><button id="closeHelp">关闭 ×</button><h2>漫游指南</h2><p>点击「全馆轴测」或按 M 查看五厅。拖动旋转，滚轮或双指缩放，右键或双指平移。点厅名直达，按 R 复位，按 M 或 Esc 返回进入轴测前的位置。</p>
+<p>用 WASD 或方向键行走，按住 Shift 加速。拖动画面环视，滚轮或双指缩放。触屏可拖动左下圆盘行走。</p>
+<p>按空格开始或暂停全馆漫游。手动行走后可从就近路线继续。按数字键切换本厅机位，R 复位，H 隐藏菜单，F 全屏。轻点画面可唤回菜单。</p>
+<p>在第一展厅按 G 切换站姿和坐姿。第二展厅的 09–24 号机位可逐件近看，25–30 号机位可对照展板与实物，按 V 精读相应展板。点击中央飞鸟，待文物成形后再点击观赏。按 Esc 返回。</p>
+<p>在第一、第二、第三展厅按 V 细读展板。第三展厅可用 G 对比分柜与通高柜，用 B 显隐柜内展板。</p>
+<label>画面亮度<input type="range" min="65" max="150" value="100" id="light"><output id="pct">100%</output></label><p><a href="./credits.txt" target="_blank" rel="noopener" style="color:inherit">图片来源与署名</a></p></dialog>
+<div id="cover"><b>吉金片羽</b><span>正在准备展厅</span><i></i><small>首次加载建议使用 Wi-Fi</small></div>
+<dialog id="marshReader" aria-label="鸟鸣四野展板精读"><nav></nav><section></section></dialog>
+<dialog id="look" aria-labelledby="objecttitle"><button autofocus id="dismiss" aria-label="关闭展签">×</button>
+<div id="study"><footer>拖动旋转 · 滚轮缩放<button id="homeView">复位</button></footer></div>
+<article><h1 id="objecttitle">春秋雁形铜尊</h1><p class="date">春秋</p><p>浙江大学艺术与考古博物馆藏</p><p>高15.5厘米，长30厘米。</p><p class="caption">尊为盛酒器，器身呈雁形，将鸟的头颈、躯体和双足融入器物。酒液由背部注入，自喙部倾出。</p></article></dialog><div id="sceneAction" data-show="intro" aria-live="polite"><span>点击飞鸟　聚沙成器</span><button hidden type="button">重返飞行</button></div>
+<style>
+#sceneAction[data-show=art]::before,#sceneAction[data-show=art]::after{display:none}
+
+.viewing :is(#bar,#sceneAction,#guide,#cue,#shade){display:none!important}
+#viewRoom{position:fixed;inset:0;z-index:15;color:#f9dfa3;font-family:"Songti SC","SimSun",serif;user-select:none;touch-action:none;cursor:grab;overflow:hidden;--edge:clamp(22px,4vw,90px);text-shadow:0 0 15px #efa73158}
+#viewRoom:active{cursor:grabbing}
+#viewRoom button{font:inherit;letter-spacing:.13em;text-shadow:inherit;pointer-events:auto;border-radius:0;cursor:pointer;color:#f6d69a;background:none}
+#viewRoom button:hover,#viewRoom button:focus-visible{color:#fff3c6;text-shadow:0 0 12px #ffbf44}
+#viewRoom header{position:absolute;left:var(--edge);top:6%;pointer-events:none}
+#viewRoom small{font:14px 'SimSun',serif;letter-spacing:.29em;color:#dbb672}
+#viewRoom h1,#viewRoom h2{font-weight:400;margin:.38em 0;color:#ffedbd;letter-spacing:.12em;text-shadow:0 0 6px #ffd68869,0 0 23px #ecac3977}
+#viewRoom h1{font-size:clamp(23px,2.55vw,48px)}
+#viewRoom h2{font-size:clamp(19px,1.85vw,36px);margin:.62em 0}
+#viewRoom #returnHall{position:absolute;right:var(--edge);top:6%;font-size:16px;padding:9px 0;border-bottom:1px solid #eabe7366}
+#viewRoom article{position:absolute;right:var(--edge);width:18.5vw;top:49%;transform:translateY(-50%);pointer-events:none}
+#viewRoom article p{margin:0;line-height:2.02;font-size:clamp(15px,1.21vw,24px);text-align:justify;color:#ffe5ad;text-shadow:0 0 9px #efa62f60}
+#viewRoom article small{font:italic 17px Georgia,serif;letter-spacing:.15em}
+#viewRoom article small:after{content:"";display:inline-block;width:52px;height:1px;background:linear-gradient(90deg,#dfb369,transparent);margin:0 0 5px 13px}
+#viewRoom footer{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);text-align:center;width:max-content}
+#viewRoom footer div{display:flex;align-items:center;justify-content:center;gap:8px}
+#viewRoom footer button{width:32px;height:34px;line-height:1;padding:0;font-size:24px}
+#viewRoom footer .notch:before{content:"";display:inline-block;width:6px;height:6px;border:1px solid #d5ad6b;transform:rotate(45deg);vertical-align:middle}
+#viewRoom footer .notch[aria-current=true]:before{background:#ffdf96;box-shadow:0 0 12px #ffb52e;width:9px;height:9px}
+#viewRoom footer small{font-size:13px;letter-spacing:.17em;color:#e1c499}
+#viewRoom aside{position:absolute;left:var(--edge);bottom:5%;display:flex;align-items:center;gap:8px}
+#viewRoom aside button{font-size:21px;padding:4px;width:34px}
+#viewRoom aside button:nth-child(2){font-size:14px;width:auto}
+@media(max-aspect-ratio:6/5),(max-width:820px) and (orientation:portrait){
+#viewRoom header,#viewRoom #returnHall{top:4%}
+#viewRoom #returnHall{font-size:13px}
+#viewRoom aside{display:none}
+#viewRoom article{width:86%;right:7%;top:65%;transform:none;text-align:center}
+#viewRoom article small{display:none}
+#viewRoom h2{font-size:clamp(18px,2.55vh,28px);margin:.35em 0}
+#viewRoom article p{font-size:clamp(13px,1.85vh,21px);line-height:1.72}
+#viewRoom footer{bottom:2%}
+}
+@media(max-height:540px) and (orientation:landscape){
+#viewRoom{--edge:2.7vw}
+#viewRoom article{width:20vw;top:55%}
+#viewRoom article small,#viewRoom footer small{display:none}
+#viewRoom article p{font-size:12px;line-height:1.6}
+#viewRoom h2{font-size:16px}
+#viewRoom footer{bottom:0}
+#viewRoom #returnHall{font-size:13px;top:2%}
+#viewRoom footer div{gap:1px}
+#viewRoom h1{font-size:19px}
+}
+@media(pointer:coarse),(max-width:680px){#viewRoom footer small{font-size:0}#viewRoom footer small:after{content:"拖动文物看纹样　·　双指缩放";font-size:13px}}#viewRoom:focus{outline:none}#viewRoom button:focus-visible{outline:1px solid #e1b266}</style>
+<section id="viewRoom" role="dialog" aria-label="文物观赏" aria-modal="true" hidden>
+<style>
+#viewRoom #pourToggle{position:absolute;left:var(--edge);top:calc(6% + clamp(86px,7vw,144px));border:1px solid #e9bf776e;border-radius:2px;padding:10px 17px;background:#2a2015a8;color:#ffe3a6;font-size:clamp(14px,1.1vw,22px);cursor:pointer}
+#pourToggle:before{content:'▷';margin-right:9px}
+.pouring #pourToggle:before{content:'‹';font:18px Georgia}
+#viewRoom.pouring :is(aside,footer,article){display:none}
+#viewRoom.pouring{cursor:grab}#viewRoom.pouring:active{cursor:grabbing}
+#pourLayer{position:absolute;inset:0;pointer-events:none}
+#pourLayer .scene-content{width:100%;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 3vw 4vh}
+#pourText{position:absolute;width:19vw;top:48%;right:var(--edge);transform:translateY(-50%)}
+#pourText small{color:#d4ae73;font:italic 16px Georgia,SimSun;letter-spacing:.12em}
+#pourText p{font-size:clamp(15px,1.18vw,23px);line-height:1.98;margin:0;color:#fbe3b7;text-align:justify}
+#pourLayer svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#pourLayer text{fill:#ffe7a8;font:16px 'SimSun',serif;letter-spacing:.12em;paint-order:stroke;stroke:#211407;stroke-width:3px}
+#pourControls{width:min(510px,60vw);display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:auto}
+#pourControls div{display:flex;align-items:center;justify-content:space-between;width:100%}
+#pourControls #pourTime{width:100%;height:16px;cursor:ew-resize;appearance:none;background:transparent;margin:0;touch-action:none}
+#pourTime::-webkit-slider-runnable-track{height:2px;background:linear-gradient(to right,#ffdf96 var(--time),#dfb37345 var(--time))}
+#pourTime::-webkit-slider-thumb{appearance:none;height:9px;width:9px;margin-top:-3.5px;background:#ffe1a1;transform:rotate(45deg);box-shadow:0 0 9px #eba548}
+#pourTime::-moz-range-track{height:2px;background:#dfb37380}
+#viewRoom #pourControls button{font-size:15px;opacity:.71;color:#efd096;padding:8px 7px}
+#viewRoom #pourControls button[aria-pressed=true]{color:#fff2c9;text-shadow:0 0 12px #ffb64b;opacity:1;border-bottom:1px solid #f8d291}
+#viewRoom #pourControls button:not([data-phase]){opacity:1}
+#viewRoom #pourControls b{font:italic 14px Georgia;margin-right:6px}
+@media(max-aspect-ratio:6/5){
+#viewRoom #pourToggle{left:auto;right:var(--edge);top:calc(4% + 46px);font-size:13px;padding:7px 9px}
+#pourText{top:63%;transform:none;width:86%;right:7%;text-align:center}
+#pourText h2{font-size:19px;margin:.3em 0}
+#pourText small{display:none}
+#pourText p{font-size:clamp(13px,1.8vh,20px);line-height:1.66}
+#pourLayer .scene-content{padding-bottom:2.7vh}
+#pourControls{width:min(92vw,500px);gap:3px}
+#viewRoom #pourControls button{font-size:13px;letter-spacing:.03em;padding:8px 4px}
+#pourLayer text{font-size:13px}
+}
+@media(max-height:550px) and (orientation:landscape){
+#pourText{width:21vw;top:49%}#pourText p{font-size:12px;line-height:1.6}#pourText small{display:none}
+#viewRoom #pourToggle{padding:6px 9px;top:calc(6% + 65px)}
+#pourControls{gap:0}#pourLayer .scene-content{padding-bottom:1vh}#pourLayer text{font-size:12px}
+}
+</style>
+<button id="pourToggle" aria-expanded="false" aria-controls="pourLayer">器用演示</button>
+<section hidden id="pourLayer" data-composition-id="bronze-use" data-start="0" data-duration="16" data-width="1440" data-height="900" aria-label="器用演示">
+<div class="scene-content">
+<svg aria-hidden="true"><path stroke="#ecce8a" stroke-width="1" opacity=".8" fill="none"/><circle r="4" fill="#ffe3a2" stroke="#6b4828"/><text></text></svg>
+<div id="pourText" aria-live="polite"><small></small><h2></h2><p></p></div>
+<div id="pourControls">
+<div><button id="pourPlay">暂停</button><button data-phase="0"><b>01</b>注入</button><button data-phase="1"><b>02</b>盛储</button><button data-phase="2"><b>03</b>倾倒</button><button id="pourReplay">重播</button></div>
+<input type="range" step=".01" min="0" max="16" id="pourTime" value="0" aria-label="演示进度">
+</div></div></section>
+
+
+<header><small></small><h1></h1></header>
+<button id="returnHall">‹　返回展厅</button>
+<article aria-live="polite"><small></small><h2></h2><p></p></article>
+<aside><button aria-label="缩小">−</button><button>复位</button><button aria-label="放大">＋</button></aside>
+<footer><div><button aria-label="上一视角">‹</button><button aria-label="下一视角">›</button></div><small>拖动文物看纹样　·　滚轮缩放　·　Shift 拖动平移</small></footer>
+</section>
+
+<style>
+#artifactName{position:fixed;pointer-events:none;transform:translate(-50%,-50%);writing-mode:vertical-rl;white-space:nowrap;letter-spacing:.24em;color:#f2d69d;font:clamp(22px,4.35vmin,52px)/1.2 "STKaiti","KaiTi","Songti SC","SimSun",serif;text-shadow:0 1px 5px #140c03,0 0 13px #cf862a70}
+#artifactName:not([hidden]){display:flex;align-items:center;gap:.55em}
+#artifactName span{padding-top:.24em}
+#artifactName:before,#artifactName:after{content:"";height:1.55em;width:1px;background:linear-gradient(transparent,#f5d394);box-shadow:0 0 7px #f0ac504a}
+#artifactName:after{transform:rotate(180deg)}
+.viewing #artifactName,.mute #artifactName{visibility:hidden}
+#sceneAction[data-show=art] span,#sceneAction[data-show=intro] span,#viewRoom footer small{color:#ffe5ac;animation:guidelight 2.65s ease-in-out infinite;display:inline-block}
+#sceneAction[data-show=art] span,#sceneAction[data-show=intro] span{font-size:clamp(15px,2.12vmin,24px)}
+#sceneAction[data-show=art] span{cursor:pointer;pointer-events:auto}
+.mute #sceneAction span{pointer-events:none!important}
+#sceneAction[data-show=art] button{margin-left:20px}
+#viewRoom footer small{margin-top:4px}
+@keyframes guidelight{
+ 0%,100%{opacity:.67;text-shadow:0 1px 5px #160d04,0 0 6px #d3984655}
+ 48%{opacity:1;text-shadow:0 1px 5px #160d04,0 0 8px #ffcf6ecc,0 0 18px #ffb73688}
+}
+@media(max-width:615px){#artifactName{font-size:clamp(19px,5.6vw,26px)}#sceneAction[data-show=art] button{margin-left:11px}}
+@media(max-height:540px) and (orientation:landscape){#viewRoom footer small{position:absolute;left:50%;transform:translateX(-50%);top:calc(-100dvh + 46px);white-space:nowrap}#viewRoom footer small:after{font-size:11px}}
+@media(prefers-reduced-motion:reduce){#sceneAction span,#viewRoom footer small{animation:none!important}}
+</style>
+<div id="artifactName" hidden aria-hidden="true"><span></span></div>
+
+<div id="cue" aria-hidden="true"></div>
+
+
+<script>
+window.addEventListener('error',e=>{if(!document.body.classList.contains('ok')){document.body.classList.add('fault');document.getElementById('cover').textContent='载入失败，请使用开启硬件加速的浏览器。'+e.message}});
+</script>
+<script>
+(() => {
+ const packs = [["assets/hall-506771b86f6f.bin",4059248,[[0,4059248,""]]],["assets/hall-0f5ef482ac67.bin",6380211,[[1,6380211,"image/png"]]],["assets/hall-0f473072072b.bin",2575705,[[2,607643,"image/jpeg"],[3,635452,"image/jpeg"],[4,766986,"image/jpeg"],[5,565624,"image/webp"]]],["assets/hall-d93761cab8f0.bin",2009870,[[6,2009870,"image/png"]]],["assets/hall-72e2a205d755.bin",2306438,[[7,2306438,"image/png"]]],["assets/hall-7fa524ad88dc.bin",3414366,[[8,3414366,"image/png"]]],["assets/hall-1474ab166d5f.bin",1198810,[[9,1198810,"image/png"]]],["assets/hall-768c0882e044.bin",4143725,[[10,3218741,"image/png"],[11,297877,"image/jpeg"],[12,181423,"image/png"],[13,168099,"image/jpeg"],[14,209975,"image/jpeg"],[15,67610,"image/jpeg"]]],["assets/hall-de9c80aa7fe7.bin",4050922,[[16,1592958,"image/webp"],[17,842188,"image/webp"],[18,150108,"image/webp"],[19,300204,"image/webp"],[20,183906,"image/webp"],[21,150358,"image/webp"],[22,287502,"image/webp"],[23,107666,"image/webp"],[24,92054,"image/webp"],[25,99702,"image/webp"],[26,121770,"image/webp"],[27,122506,"image/webp"]]],["assets/hall-9f7a99b44eb7.bin",4184125,[[28,165994,"image/webp"],[29,148376,"image/webp"],[30,139926,"image/webp"],[31,23844,"image/webp"],[32,21142,"image/webp"],[33,24804,"image/webp"],[34,24960,"image/webp"],[35,27836,"image/webp"],[36,1215550,"image/webp"],[37,799896,"image/png"],[38,1591797,"image/png"]]],["assets/hall-1675d04f8cf6.bin",2714757,[[39,2664304,"image/png"],[40,50453,"image/png"]]],["assets/hall-4ac3bdef5d69.bin",1571493,[[41,1528125,"image/png"],[42,43368,"image/png"]]],["assets/hall-b74d7eb29c8f.bin",3979359,[[43,3148707,"image/png"],[44,47444,"image/png"],[45,783208,"image/webp"]]],["assets/hall-329312a94522.bin",4113856,[[46,492902,"image/webp"],[47,32414,"image/webp"],[48,5368,"image/webp"],[49,380886,"image/webp"],[50,20232,"image/webp"],[51,6132,"image/webp"],[52,398328,"image/webp"],[53,12650,"image/webp"],[54,3854,"image/webp"],[55,433926,"image/webp"],[56,35534,"image/webp"],[57,4628,"image/webp"],[58,369824,"image/webp"],[59,17112,"image/webp"],[60,4366,"image/webp"],[61,425762,"image/webp"],[62,21916,"image/webp"],[63,4624,"image/webp"],[64,406538,"image/webp"],[65,23254,"image/webp"],[66,5714,"image/webp"],[67,418308,"image/webp"],[68,17894,"image/webp"],[69,4326,"image/webp"],[70,535672,"image/webp"],[71,27866,"image/webp"],[72,3826,"image/webp"]]],["assets/hall-9225cc061f06.bin",4156420,[[73,399874,"image/webp"],[74,18004,"image/webp"],[75,7414,"image/webp"],[76,478484,"image/webp"],[77,46914,"image/webp"],[78,3908,"image/webp"],[79,214578,"image/webp"],[80,22058,"image/webp"],[81,10660,"image/webp"],[82,920012,"image/webp"],[83,14120,"image/webp"],[84,3260,"image/webp"],[85,877554,"image/webp"],[86,20402,"image/webp"],[87,17630,"image/webp"],[88,8836,"image/webp"],[89,70740,"image/webp"],[90,42014,"image/webp"],[91,33358,"image/webp"],[92,33476,"image/webp"],[93,76184,"image/webp"],[94,3390,"image/webp"],[95,76430,"image/webp"],[96,109684,"image/webp"],[97,24486,"image/webp"],[98,15730,"image/webp"],[99,12564,"image/webp"],[100,10578,"image/webp"],[101,41872,"image/webp"],[102,26636,"image/webp"],[103,49390,"image/webp"],[104,84582,"image/webp"],[105,100226,"image/webp"],[106,40960,"image/webp"],[107,109284,"image/webp"],[108,73412,"image/webp"],[109,47542,"image/webp"],[110,10174,"image/webp"]]],["assets/hall-5309f06cec37.bin",4046249,[[111,190899,"image/jpeg"],[112,157045,"image/jpeg"],[113,167020,"image/jpeg"],[114,135772,"image/png"],[115,269877,"image/png"],[116,83315,"image/png"],[117,331727,"image/png"],[118,126894,"image/webp"],[119,120962,"image/webp"],[120,119068,"image/webp"],[121,160730,"image/webp"],[122,114022,"image/webp"],[123,98648,"image/webp"],[124,126104,"image/webp"],[125,109922,"image/webp"],[126,84734,"image/webp"],[127,68948,"image/webp"],[128,77984,"image/webp"],[129,69248,"image/webp"],[130,89864,"image/webp"],[131,86472,"image/webp"],[132,26266,"image/webp"],[133,38740,"image/webp"],[134,32826,"image/webp"],[135,42328,"image/webp"],[136,26368,"image/webp"],[137,52974,"image/webp"],[138,46720,"image/webp"],[139,60056,"image/webp"],[140,27226,"image/webp"],[141,43822,"image/webp"],[142,31830,"image/webp"],[143,36328,"image/webp"],[144,43540,"image/webp"],[145,143556,"image/webp"],[146,130134,"image/webp"],[147,25608,"image/webp"],[148,27822,"image/webp"],[149,29692,"image/webp"],[150,27342,"image/webp"],[151,363816,"image/webp"]]],["assets/hall-d4c45d9ea3e0.bin",3946702,[[152,452762,"image/webp"],[153,336036,"image/webp"],[154,355600,"image/webp"],[155,34274,"image/webp"],[156,101088,"image/webp"],[157,26924,"image/webp"],[158,267986,"image/webp"],[159,11172,"image/webp"],[160,441576,"image/webp"],[161,199624,"image/webp"],[162,171252,"image/webp"],[163,208074,"image/webp"],[164,13726,"image/webp"],[165,18002,"image/webp"],[166,105548,"image/webp"],[167,17170,"image/webp"],[168,44052,"image/webp"],[169,514660,"image/webp"],[170,26280,"image/webp"],[171,4734,"image/webp"],[172,556454,"image/webp"],[173,35284,"image/webp"],[174,4424,"image/webp"]]],["assets/hall-c5a3dbb8a52b.bin",4129760,[[175,469286,"image/webp"],[176,15948,"image/webp"],[177,4236,"image/webp"],[178,144234,"image/webp"],[179,1850,"image/webp"],[180,7844,"image/webp"],[181,258974,"image/webp"],[182,5170,"image/webp"],[183,3792,"image/webp"],[184,594866,"image/webp"],[185,49470,"image/webp"],[186,30060,"image/webp"],[187,783666,"image/webp"],[188,48148,"image/webp"],[189,5054,"image/webp"],[190,564474,"image/webp"],[191,36618,"image/webp"],[192,3494,"image/webp"],[193,219322,"image/webp"],[194,14984,"image/webp"],[195,6192,"image/webp"],[196,833326,"image/webp"],[197,24218,"image/webp"],[198,4534,"image/webp"]]],["assets/hall-dd9174147406.bin",1091588,[[199,396960,"image/webp"],[200,23832,"image/webp"],[201,26672,"image/webp"],[202,553854,"image/webp"],[203,79562,"image/webp"],[204,10708,"image/webp"]]],["assets/hall-6d7e3228f862.bin",3264198,[[205,3264198,"image/png"]]],["assets/hall-12d8c83a86d9.bin",3222344,[[206,3222344,"image/png"]]],["assets/hall-3c90798f95ab.bin",3401690,[[207,3401690,"image/png"]]],["assets/hall-666f8aded06c.bin",4081410,[[208,3049438,"image/png"],[209,1031972,"image/webp"]]],["assets/hall-2a1d07da4fd0.bin",4128314,[[210,1589486,"image/webp"],[211,792413,""],[212,477395,""],[213,567661,""],[214,701359,""]]],["assets/hall-3fdea6b48ec0.bin",3793153,[[215,547287,""],[216,599461,""],[217,738566,""],[218,756038,""],[219,1151801,""]]],["assets/hall-13547ce9d3c6.bin",3602093,[[220,628717,""],[221,535758,""],[222,319200,""],[223,790697,""],[224,752274,""],[225,575447,""]]],["assets/hall-030983c22b63.bin",4124988,[[226,723157,""],[227,1069103,""],[228,634341,""],[229,1011730,""],[230,686657,""]]],["assets/hall-cc44c7796a96.bin",3952941,[[231,672110,""],[232,522959,""],[233,508082,""],[234,1030953,""],[235,679120,""],[236,539717,""]]]];
+ const total = packs.reduce((sum,p) => sum+p[1],0);
+ const cover = document.getElementById('cover');
+ const status = cover.querySelector('span');
+ const hint = cover.querySelector('small');
+ const done = packs.map(() => 0);
+ const files = window.jjFiles = [];
+ let next = 0, stopped = false;
+ function retry() {
+   if (!document.body.classList.contains('fault') || cover.querySelector('button')) return;
+   stopped = true;
+   const button = document.createElement('button');
+   button.textContent = '重新载入';
+   button.onclick = () => location.reload();
+   cover.append(button);
+ }
+ new MutationObserver(retry).observe(document.body,{attributes:true,attributeFilter:['class']});
+ window.jjFail = () => {
+   if (stopped) return;
+   cover.textContent = '展厅资源未能加载，请检查网络连接。';
+   document.body.classList.add('fault');
+   retry();
+ };
+ function progress() {
+   if (stopped) return;
+   const loaded = done.reduce((a,b) => a+b,0);
+   cover.style.setProperty('--done',String(loaded/total));
+   status.textContent = '正在载入展览资源　' + Math.floor(loaded*100/total) + '%';
+   hint.textContent = (loaded/1e6).toFixed(1)+' / '+(total/1e6).toFixed(1)+' MB';
+ }
+ async function get(i, attempt) {
+   const [url,size,items] = packs[i];
+   const controller = new AbortController();
+   let timer;
+   const reset = () => {
+     clearTimeout(timer);
+     timer = setTimeout(() => controller.abort(),30000);
+   };
+   reset();
+   try {
+     const response = await fetch(url,{signal:controller.signal,cache:attempt?'reload':'default'});
+     if (!response.ok) throw Error('HTTP '+response.status);
+     const reader = response.body.getReader(), buffer = new Uint8Array(size);
+     let at = 0;
+     while (true) {
+       const chunk = await reader.read();
+       if (chunk.done) break;
+       reset();
+       buffer.set(chunk.value,at);
+       at += chunk.value.length;
+       done[i] = at;
+       progress();
+     }
+     if (at !== size) throw Error('资源传输不完整');
+     at = 0;
+     for (const [key,count,type] of items) {
+       const part = buffer.subarray(at,at+count);
+       files[key] = type ? URL.createObjectURL(new Blob([part],{type})) : part.slice();
+       at += count;
+     }
+   } finally {clearTimeout(timer)}
+ }
+ async function worker() {
+   while (!stopped && next < packs.length) {
+     const i = next++;
+     for (let n=0;n<3;n++) {
+       try {await get(i,n);break}
+       catch (e) {
+         if (n===2 || stopped) throw e;
+         await new Promise(resolve=>setTimeout(resolve,800*(n+1)));
+       }
+     }
+   }
+ }
+ if (location.protocol==='file:') {
+   location.replace('https://xiaorang487.github.io/jijin-pianyu/'+location.hash);
+   window.jjDownload = new Promise(()=>{});
+   return;
+ }
+ progress();
+ window.jjDownload = Promise.all(Array.from({length:5},worker)).then(()=>{
+   hint.textContent = '';
+   status.textContent = '正在准备三维空间';
+ });
+ window.jjDownload.catch(window.jjFail);
+})();
+
+</script>
+<script src="assets/museum-e8a224a2775b.js" onerror="window.jjFail()"></script>
+</body></html>
